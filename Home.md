@@ -15,6 +15,9 @@
 </li>
 <li><p>Streamline operational workflows</p>
 </li>
+</li>
+<li><p>Security and visibility of your mobile ecosystem</p>
+</li>
 </ul>
 <hr />
 <h2>2. Capabilities Enabled by the Jamf API</h2>
