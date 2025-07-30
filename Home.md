@@ -64,6 +64,6 @@
 </li>
 <li><p>All access is logged and auditable; no integration uses a human user account.</p>
 </li>
-<li><p>Fully adopts Jamf’s User-Agent Header requirement for</p>
+<li><p>Fully adopts Jamf’s User-Agent Header requirement for transparent API usage and support.</p>
 </li>
 </ul>
