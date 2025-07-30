@@ -60,7 +60,6 @@
 <li><p>Orchestrates scheduled health checks, device actions, and reporting using Jamf API workflows.</p>
 </li>
 </ul>
-<h2>3. Technical Integration Details</h2>
 <h3>Authentication & API Access Setup</h3>
 <p>To enable secure integration between iEnterprise and Jamf Pro, follow these step-by-step instructions to configure API access:</p>
 <h4>Step 1: Create an API Role in Jamf Pro</h4>
