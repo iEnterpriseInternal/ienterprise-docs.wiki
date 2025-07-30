@@ -141,7 +141,6 @@ User Management | Create/Update User | Add or modify user info and assignments |
 </ul>
 <p>For further assistance, contact your iEnterprise implementation team or consult the Jamf Pro API documentation.</p>
 <hr />
-<hr />
 <h2>4. Security & Compliance Approach</h2>
 <ul>
 <li><p>Adheres to industry best practices for credential management and secure API design.</p>
