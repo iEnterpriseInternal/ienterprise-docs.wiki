@@ -60,6 +60,88 @@
 <li><p>Orchestrates scheduled health checks, device actions, and reporting using Jamf API workflows.</p>
 </li>
 </ul>
+<h2>3. Technical Integration Details</h2>
+<h3>Authentication & API Access Setup</h3>
+<p>To enable secure integration between iEnterprise and Jamf Pro, follow these step-by-step instructions to configure API access:</p>
+<h4>Step 1: Create an API Role in Jamf Pro</h4>
+<ol>
+<li><p>Log in to your Jamf Pro instance (version 10.49.0 or later recommended).</p>
+</li>
+<li><p>Navigate to <strong>Settings > System > API Roles and Clients > API Roles</strong>.</p>
+</li>
+<li><p>Click <strong>New</strong> to create a new role (e.g., “iEnterprise Integration Role”).</p>
+</li>
+<li><p>Assign the required privileges for iEnterprise functionality (see “Required API Privileges” below).</p>
+</li>
+<li><p>Save the new role.</p>
+</li>
+</ol>
+<h4>Step 2: Create an API Client</h4>
+<ol>
+<li><p>In the same section of Jamf Pro, go to <strong>API Clients</strong>.</p>
+</li>
+<li><p>Click <strong>New</strong> and provide:</p>
+<ul>
+<li><p><strong>Display Name:</strong> iEnterprise</p>
+</li>
+<li><p><strong>Type:</strong> Service-to-service (Client Credentials)</p>
+</li>
+<li><p><strong>Assign the API Role</strong> you created above.</p>
+</li>
+</ul>
+</li>
+<li><p>Save and generate the <strong>Client ID</strong> and <strong>Client Secret</strong>. Store these credentials securely.</p>
+</li>
+</ol>
+<h4>Step 3: Provide Credentials to iEnterprise</h4>
+<ul>
+<li><p>Enter the <strong>Client ID</strong> and <strong>Client Secret</strong> into your iEnterprise configuration as instructed by your implementation team.</p>
+</li>
+</ul>
+<h4>Step 4: Assign Required API Privileges</h4>
+<p>Assign the following privileges to your API Role for full iEnterprise functionality (refer to your organization’s needs for optional privileges):</p>
+
+Category | Privilege Name | Purpose/Example Use | Required/Optional
+-- | -- | -- | --
+Inventory | Create/Read/Update/Delete Inventory Preload Records | Bulk device enrollment, view & update pre-enrollment data | Required
+Mobile Devices | Read/Update Mobile Devices | Retrieve and change device configurations | Required
+User Management | Update User | Manage user assignments/roles | Required
+Device Search | Read Advanced Mobile Device Searches | Run advanced device queries | Required
+Groups | Read Smart/Static Mobile Device Groups | Access dynamic and static device groupings | Required
+Software & Application Mgmt | Create/Read/Update Managed Software Updates | Schedule and monitor OS/app updates | Required/Optional
+Applications | Read Mobile Device Applications | Audit installed apps | Required
+Extension Attributes | Read Mobile Device Extension Attributes | Access custom device attributes | Required
+Remote Commands | Send Device Commands (Wipe, Restart, Lost Mode, Remove Passcode, etc.) | Perform remote device actions | Required/Optional
+User Management | Create/Update User | Add or modify user info and assignments | Optional
+
+
+<blockquote>
+<p><em>Tip: Review your security policies and only enable optional privileges if needed. For a detailed reference, see the Jamf API Roles Documentation.</em></p>
+</blockquote>
+<h4>Step 5: Security Best Practices</h4>
+<ul>
+<li><p>Only assign privileges required for iEnterprise (principle of least privilege).</p>
+</li>
+<li><p>Store client secrets in a secure password manager; never share via email or plaintext.</p>
+</li>
+<li><p>Regularly review and rotate credentials.</p>
+</li>
+<li><p>Ensure all API actions are logged and reviewed.</p>
+</li>
+<li><p>Use service-to-service authentication, not user accounts.</p>
+</li>
+</ul>
+<h4>Step 6: Troubleshooting & Support</h4>
+<ul>
+<li><p><strong>API access denied:</strong> Check assigned privileges and client enablement.</p>
+</li>
+<li><p><strong>Authentication errors:</strong> Verify the Client ID/Secret are current and correctly entered.</p>
+</li>
+<li><p><strong>Network errors:</strong> Confirm connectivity between iEnterprise and Jamf Pro.</p>
+</li>
+</ul>
+<p>For further assistance, contact your iEnterprise implementation team or consult the Jamf Pro API documentation.</p>
+<hr />
 <hr />
 <h2>4. Security & Compliance Approach</h2>
 <ul>
